@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KarFit">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>KarFit - Registro de Entrenamiento</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -426,6 +426,57 @@
     .app{padding-left:10px;padding-right:10px;}
     .card{padding:14px;}
     .cat-pick{grid-template-columns:1fr;}
+  }
+
+
+  /* ===== AJUSTE DE PANTALLA PARA IPHONE Y ANDROID ===== */
+  html{
+    min-height:100%;
+    -webkit-text-size-adjust:100%;
+  }
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+  }
+
+  /* Respeta el espacio reservado para reloj, cámara y sensores del móvil. */
+  @media screen and (max-width: 600px){
+    .app{
+      padding-top:calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px));
+      padding-left:12px;
+      padding-right:12px;
+    }
+    .top{
+      margin-top:4px;
+      margin-bottom:12px;
+      gap:7px;
+    }
+    .top h1{font-size:19px;line-height:1.15;}
+    .top .tag{font-size:9px;letter-spacing:.04em;}
+    .logo-banner{margin-bottom:16px;border-radius:10px;}
+    .card{padding:14px;margin-bottom:10px;border-radius:10px;}
+    .role-pick{margin-top:12px;gap:9px;}
+    .role-card{min-height:76px;padding:17px 14px;border-radius:11px;}
+    .role-card h3{font-size:16px;}
+    .role-card .big{font-size:13px;margin-top:4px;}
+    h1{font-size:21px;}
+    h2{font-size:19px;}
+    h3{font-size:16px;}
+    .btn{min-height:44px;padding:9px 12px;font-size:13px;}
+    .btn.small{min-height:42px;padding:8px 10px;font-size:11px;}
+    .back{margin-top:2px;margin-bottom:12px;}
+  }
+
+  @media screen and (max-width:380px){
+    .app{
+      padding-top:calc(8px + env(safe-area-inset-top, 0px));
+      padding-left:10px;
+      padding-right:10px;
+    }
+    .top h1{font-size:18px;}
+    .card{padding:12px;}
+    .role-card{padding:15px 12px;}
   }
 
 </style>
